@@ -99,12 +99,15 @@ deben copiar texto de mensajes o respuestas a tablas analíticas.
 - `public.active_model_routes` expone la configuración activa solamente a
   `service_role`.
 
-La ruta `default` conserva `openai/gpt-oss-20b:free` como preferido y utiliza como
-alternativas gratuitas, en este orden, `openai/gpt-oss-120b:free` y
-`openrouter/free`. Esta última ruta delega en OpenRouter la selección de un modelo
-gratuito disponible. Los modelos de Hugging Face permanecen catalogados pero
-inactivos: sus créditos gratuitos son limitados y no se habilitan como fallback
-de producción sin confirmar antes la política de costos.
+La ruta `default` utiliza `boio-gateway/gateway` como proveedor primario. El
+gateway oculta los proveedores y modelos efectivos detrás de su contrato público
+compatible con OpenAI. Si el gateway completo falla, la aplicación conserva como
+fallback directo, en este orden, `openai/gpt-oss-20b:free`,
+`openai/gpt-oss-120b:free` y `openrouter/free`. Esta última ruta delega en
+OpenRouter la selección de un modelo gratuito disponible. Los modelos de Hugging
+Face permanecen catalogados pero inactivos: sus créditos gratuitos son limitados
+y no se habilitan como fallback de producción sin confirmar antes la política de
+costos.
 
 `execution_attempts.model_id` conserva la relación con el catálogo, mientras
 `provider_code` y `model_code` mantienen un snapshot histórico. Los intentos

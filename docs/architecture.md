@@ -57,7 +57,7 @@ Ver `docs/database.md` para el modelo implementado y sus límites de acceso.
 | `src/app/(auth)/login/page.tsx` | Login email/contraseña |
 | `src/app/contact/*` | Formulario público y acción de servidor para solicitudes |
 | `src/app/account/password/page.tsx` | Cambio voluntario de contraseña |
-| `src/app/api/inference/route.ts` | Autorización, inferencia y fallback |
+| `src/app/api/inference/route.ts` | Autorización, inferencia primaria mediante Boio AI Gateway y fallback directo |
 | `src/app/api/attachments/route.ts` | Carga y eliminación privada de TXT/MD |
 | `src/app/api/conversations/[id]/export/route.ts` | Exportación Markdown autorizada |
 | `src/app/admin/*` | Dashboard y operaciones integradas de admin/root |
