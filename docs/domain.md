@@ -12,9 +12,10 @@ La aplicación presenta un chat persistente que puede comenzar desde entrada lib
 desde una tarea del catálogo bilingüe. El usuario puede continuar, editar, regenerar,
 valorar y archivar conversaciones.
 
-La vista `/plans` compara `free` y `paid`, enlaza a Gumroad y explica la activación
-manual. La inferencia aplica capacidades y límites cuando un administrador los
-configura; sin cantidad configurada, los usos mensuales son ilimitados.
+La vista `/plans` compara `free` y `paid`, enlaza a la página oficial de Ko-fi para
+invitar un café y explica la verificación y activación manuales. La inferencia
+aplica capacidades y límites cuando un administrador los configura; sin cantidad
+configurada, los usos mensuales son ilimitados.
 
 Desde el login se puede abrir un formulario público para solicitar acceso Free o
 enviar una consulta. El formulario registra una solicitud pendiente para revisión
@@ -82,7 +83,9 @@ Conjunto de capacidades y límites. Se prevén al menos `free` y `paid`.
 
 ### Suscripción
 
-Acceso pago gestionado inicialmente mediante Gumroad y activado manualmente por un administrador.
+Acceso Premium concedido tras verificar manualmente un aporte realizado mediante
+Ko-fi. Un administrador activa el acceso y puede establecer una fecha de
+finalización; si no la establece, permanece activo hasta un cambio administrativo.
 
 ### Solicitud de acceso
 
@@ -178,7 +181,7 @@ muestra cuando el servidor confirma un rol `admin` o `root`.
 - Número de pruebas premium.
 - Criterios detallados para seleccionar tareas premium.
 - Política legal y texto exacto de privacidad.
-- Proceso futuro de cobro posterior a Gumroad.
+- Condiciones comerciales definitivas del aporte en Ko-fi y duración de Premium.
 
 ## Cierre operativo implementado
 

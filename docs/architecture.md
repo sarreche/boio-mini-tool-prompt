@@ -15,7 +15,7 @@ Navegador
          |
          +-- /account/password
          |
-         +-- /plans (vista informativa, sin checkout)
+         +-- /plans (vista informativa, enlace externo a Ko-fi, sin checkout)
          |
          +-- /admin/* (visible únicamente para admin/root)
          |
