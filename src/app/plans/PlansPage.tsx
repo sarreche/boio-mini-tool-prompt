@@ -15,7 +15,7 @@ import {
 } from "@phosphor-icons/react";
 import { plansI18n } from "@/lib/i18n";
 
-const GUMROAD_URL = "https://boiostore.gumroad.com/l/gqwnl";
+const KO_FI_URL = "https://ko-fi.com/sarreche";
 
 export default function PlansPage({ initialLang }: { initialLang: "es" | "en" }) {
   const [lang, setLang] = useState<"es" | "en">(initialLang);
@@ -107,7 +107,7 @@ export default function PlansPage({ initialLang }: { initialLang: "es" | "en" })
             <h3 className="font-bold">{t.purchaseTitle}</h3>
             <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-[#60708f]">{t.purchaseDescription}</p>
             <a
-              href={GUMROAD_URL}
+              href={KO_FI_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="mx-auto mt-5 flex min-h-12 w-fit items-center justify-center rounded-xl bg-[#1261ff] px-6 font-bold text-white hover:bg-[#084ad4]"

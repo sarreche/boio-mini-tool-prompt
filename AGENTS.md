@@ -145,7 +145,9 @@ Antes de entregar cambios:
 - Chat persistente iniciado desde una tarea o desde entrada libre.
 - Conversaciones, mensajes, ejecuciones, modelos efectivos y valoraciones en Supabase.
 - Planes Free/Paid, límites configurables, tareas premium y pruebas manuales.
-- Gumroad con activación administrativa manual, sin sincronización automática.
+- Ko-fi como vía de aporte para Premium, con verificación y activación
+  administrativa manuales, sin sincronización automática. Gumroad se conserva
+  únicamente como proveedor histórico en los datos.
 - Adjuntos privados TXT/MD y exportación Markdown condicionados por capacidad.
 - Panel administrativo integrado en `/admin` para roles `admin` y `root`.
 - Dashboard, auditoría, suspensión inmediata y borrado definitivo root.
@@ -207,5 +209,6 @@ Ejemplos:
 - Categorías definitivas del catálogo de tareas.
 - Política concreta de retención/mantenimiento para datos conservados indefinidamente.
 - Proveedores futuros para dictado y otros tipos de archivo.
-- Proceso técnico de sincronización o reemplazo de Gumroad.
+- Condiciones comerciales definitivas del aporte en Ko-fi y duración de Premium.
+- Posible automatización futura de la verificación de aportes de Ko-fi.
 - Estrategia final de ambientes y ramas adicionales a producción/preview.

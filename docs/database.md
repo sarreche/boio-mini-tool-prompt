@@ -33,13 +33,18 @@ durante un borrado definitivo.
 - `plans` define los planes `free` y `paid`.
 - `plan_entitlements` almacena capacidades configurables. Los límites mensuales y
   las cantidades de pruebas premium continúan pendientes de confirmación.
-- `subscriptions` representa el estado actual de una suscripción manual o de
-  Gumroad.
+- `subscriptions` representa el estado actual de un acceso Premium activado
+  manualmente. El proveedor `ko-fi` identifica aportes nuevos y `gumroad` se
+  conserva para compatibilidad con registros históricos.
 - `app_private.subscription_events` conserva su historial.
 - `user_entitlements` permite excepciones temporales por usuario.
 
 Los estados de suscripción son `pending`, `active`, `past_due`, `cancelled` y
 `expired`.
+
+La referencia externa es obligatoria para `ko-fi` y `gumroad`. La fecha de
+finalización es opcional y la activación no se sincroniza automáticamente con
+ninguna plataforma externa.
 
 ## Solicitudes de acceso y consultas
 
