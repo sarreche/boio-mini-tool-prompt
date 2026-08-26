@@ -43,6 +43,43 @@ test("retries one 429 after a bounded Retry-After delay", async () => {
   assert.deepEqual(delays, [10]);
 });
 
+test("calls Boio AI Gateway through its OpenAI-compatible contract", async () => {
+  let capturedUrl = "";
+  let capturedAuthorization = "";
+  let capturedBody: unknown;
+
+  const result = await callModel(
+    "https://boio-ai-gateway.vercel.app/v1/chat/completions",
+    "gateway-client-token",
+    "gateway",
+    messages,
+    {
+      fetchImpl: async (url, init) => {
+        capturedUrl = String(url);
+        capturedAuthorization = new Headers(init?.headers).get("authorization") ?? "";
+        capturedBody = JSON.parse(String(init?.body));
+        return Response.json({
+          model: "gateway",
+          choices: [{ message: { role: "assistant", content: "gateway response" } }],
+          usage: { prompt_tokens: 4, completion_tokens: 2, total_tokens: 6 },
+        });
+      },
+    },
+  );
+
+  assert.equal(
+    capturedUrl,
+    "https://boio-ai-gateway.vercel.app/v1/chat/completions",
+  );
+  assert.equal(capturedAuthorization, "Bearer gateway-client-token");
+  assert.deepEqual(capturedBody, { model: "gateway", messages });
+  assert.deepEqual(result, {
+    text: "gateway response",
+    inputTokens: 4,
+    outputTokens: 2,
+  });
+});
+
 test("does not retry a long Retry-After and classifies 429", async () => {
   let calls = 0;
 

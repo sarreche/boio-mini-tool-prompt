@@ -9,8 +9,8 @@ Prompt Toolkit es una aplicación web bilingüe que facilita tareas cotidianas c
 - Sesiones SSR verificadas en páginas protegidas y en `/api/inference`.
 - Cambio voluntario de contraseña desde la aplicación.
 - Interfaz en español e inglés.
-- Inferencia mediante OpenRouter y Hugging Face con catálogo y fallback dinámico
-  configurados en Supabase.
+- Inferencia primaria mediante Boio AI Gateway, con los modelos directos de
+  OpenRouter conservados como fallback dinámico configurado en Supabase.
 - Chat multi-turno con historial, valoraciones y catálogo bilingüe persistidos.
 - Planes Free/Paid, cuotas configurables, tareas premium y pruebas manuales.
 - Adjuntos privados TXT/MD y exportación Markdown para Paid o excepciones.
@@ -26,7 +26,7 @@ configurables y sin valores predeterminados.
 - Next.js 15 y React 19
 - TypeScript y Tailwind CSS 4
 - Supabase Auth con `@supabase/ssr`
-- OpenRouter o Hugging Face
+- Boio AI Gateway con fallback directo a OpenRouter
 - Vercel
 
 ## Instalación
@@ -46,6 +46,7 @@ SUPABASE_SECRET_KEY=
 
 OPENROUTER_TOKEN=
 HUGGINGFACE_TOKEN=
+BOIO_AI_GATEWAY_API_KEY=
 AI_MODEL_ROUTE=default
 ```
 

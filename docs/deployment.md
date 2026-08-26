@@ -22,11 +22,18 @@
 
 - `OPENROUTER_TOKEN`
 - `HUGGINGFACE_TOKEN`
+- `BOIO_AI_GATEWAY_API_KEY`
 - `AI_MODEL_ROUTE` (actualmente `default`)
 
 Configurar las variables por ambiente en Vercel. La publishable key puede exponerse
-al navegador. `SUPABASE_SECRET_KEY`, `OPENROUTER_TOKEN` y `HUGGINGFACE_TOKEN` son
-secretos de servidor y nunca deben usar el prefijo `NEXT_PUBLIC_`.
+al navegador. `SUPABASE_SECRET_KEY`, `BOIO_AI_GATEWAY_API_KEY`,
+`OPENROUTER_TOKEN` y `HUGGINGFACE_TOKEN` son secretos de servidor y nunca deben
+usar el prefijo `NEXT_PUBLIC_`.
+
+`BOIO_AI_GATEWAY_API_KEY` debe contener una clave incluida también en
+`GATEWAY_API_KEYS` del despliegue de Boio AI Gateway. La clave se configura por
+ambiente en ambas aplicaciones y nunca se almacena en Supabase: la base conserva
+solamente el nombre de la variable de entorno.
 
 La secret key de Supabase permite que `/api/inference` consulte la configuración
 privada de modelos y persista ejecuciones. Debe configurarse por separado para
@@ -59,7 +66,8 @@ y tipos TXT/Markdown. Debe permanecer no público en todos los ambientes.
 2. Probar redirección inicial y login válido e inválido.
 3. Confirmar que `/prompts` y `/account/password` redirigen sin sesión.
 4. Confirmar que `/api/inference` devuelve `401` sin sesión.
-5. Probar inferencia, fallback entre proveedores, persistencia de ejecución, cambio
+5. Probar inferencia primaria mediante Boio AI Gateway, fallback a los proveedores
+   directos, persistencia de ejecución, cambio
    de contraseña y logout.
    Para el fallback, comprobar al menos `429` con `Retry-After` corto y largo,
    `503`, `402`, respuesta no JSON y éxito del modelo siguiente. Confirmar que la
